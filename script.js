@@ -138,7 +138,13 @@ const updateTimerText = () => {
     const secs = timerSlider.value;
     timerText.innerText = secs + (Number(secs) === 1 ? " sec" : " secs");
 };
-timerSlider.addEventListener("input", updateTimerText);
+// Timer setting: ?time=N in the link wins, then the last value used here, then the default.
+const startTime = new URLSearchParams(location.search).get("time") ?? localStorage.getItem("trig-speedtest-time");
+if (Number(startTime) > 0) timerSlider.value = startTime;
+timerSlider.addEventListener("input", () => {
+    localStorage.setItem("trig-speedtest-time", timerSlider.value);
+    updateTimerText();
+});
 updateTimerText();
 
 // Wait for MathJax to load before the first problem.
