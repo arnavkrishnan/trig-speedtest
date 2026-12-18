@@ -1,159 +1,145 @@
-DEGREE = ["0^\\circ", "30^\\circ", "45^\\circ", "60^\\circ", "90^\\circ", "120^\\circ", "135^\\circ", "150^\\circ", "180^\\circ", "210^\\circ", "225^\\circ", "240^\\circ", "270^\\circ", "300^\\circ", "315^\\circ", "330^\\circ"];
-RADIAN = ["0", "\\frac{1}{6}\\pi", "\\frac{1}{4}\\pi", "\\frac{1}{3}\\pi", "\\frac{1}{2}\\pi", "\\frac{2}{3}\\pi", "\\frac{3}{4}\\pi", "\\frac{5}{6}\\pi", "\\pi", "\\frac{7}{6}\\pi", "\\frac{5}{4}\\pi", "\\frac{4}{3}\\pi", "\\frac{3}{2}\\pi", "\\frac{5}{3}\\pi", "\\frac{7}{4}\\pi", "\\frac{11}{6}\\pi"];
-SIN = ["0", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}", "1", "\\frac{\\sqrt{3}}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{1}{2}", "0", "-\\frac{1}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{\\sqrt{3}}{2}", "-1", "-\\frac{\\sqrt{3}}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{1}{2}"];
-COS = ["1", "\\frac{\\sqrt{3}}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{1}{2}", "0", "-\\frac{1}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{\\sqrt{3}}{2}", "-1", "-\\frac{\\sqrt{3}}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{1}{2}", "0", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}"];
-TAN = ["0", "\\frac{\\sqrt{3}}{3}", "1", "\\sqrt{3}", "\\emptyset", "-\\sqrt{3}", "-1", "-\\frac{\\sqrt{3}}{3}", "0", "\\frac{\\sqrt{3}}{3}", "1", "\\sqrt{3}", "\\emptyset", "-\\sqrt{3}", "-1", "-\\frac{\\sqrt{3}}{3}"];
+// Values are LaTeX strings. Lists in each group line up by index.
+const DEGREES = ["0^\\circ", "30^\\circ", "45^\\circ", "60^\\circ", "90^\\circ", "120^\\circ", "135^\\circ", "150^\\circ", "180^\\circ", "210^\\circ", "225^\\circ", "240^\\circ", "270^\\circ", "300^\\circ", "315^\\circ", "330^\\circ"];
+const RADIANS = ["0", "\\frac{1}{6}\\pi", "\\frac{1}{4}\\pi", "\\frac{1}{3}\\pi", "\\frac{1}{2}\\pi", "\\frac{2}{3}\\pi", "\\frac{3}{4}\\pi", "\\frac{5}{6}\\pi", "\\pi", "\\frac{7}{6}\\pi", "\\frac{5}{4}\\pi", "\\frac{4}{3}\\pi", "\\frac{3}{2}\\pi", "\\frac{5}{3}\\pi", "\\frac{7}{4}\\pi", "\\frac{11}{6}\\pi"];
+const SIN = ["0", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}", "1", "\\frac{\\sqrt{3}}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{1}{2}", "0", "-\\frac{1}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{\\sqrt{3}}{2}", "-1", "-\\frac{\\sqrt{3}}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{1}{2}"];
+const COS = ["1", "\\frac{\\sqrt{3}}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{1}{2}", "0", "-\\frac{1}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{\\sqrt{3}}{2}", "-1", "-\\frac{\\sqrt{3}}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{1}{2}", "0", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}"];
+// \emptyset means undefined
+const TAN = ["0", "\\frac{\\sqrt{3}}{3}", "1", "\\sqrt{3}", "\\emptyset", "-\\sqrt{3}", "-1", "-\\frac{\\sqrt{3}}{3}", "0", "\\frac{\\sqrt{3}}{3}", "1", "\\sqrt{3}", "\\emptyset", "-\\sqrt{3}", "-1", "-\\frac{\\sqrt{3}}{3}"];
 
-INVERSE_SIN = ["0", "\\frac{\\pi}{6}", "\\frac{\\pi}{4}", "\\frac{\\pi}{3}", "\\frac{\\pi}{2}", "-\\frac{\\pi}{3}", "-\\frac{\\pi}{4}", "-\\frac{\\pi}{6}", "0"];
-INVERSE_SIN_INPUT = ["0", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}", "1", "-\\frac{\\sqrt{3}}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{1}{2}", "0"];
-INVERSE_COS_INPUT = ["1", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}", "0", "-\\frac{\\sqrt{3}}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{1}{2}", "-1"];
-INVERSE_COS = ["0", "\\frac{\\pi}{3}", "\\frac{\\pi}{4}", "\\frac{\\pi}{6}", "\\frac{\\pi}{2}", "\\frac{5\\pi}{6}", "\\frac{3\\pi}{4}", "\\frac{2\\pi}{3}", "\\pi"];
-INVERSE_TAN_INPUT = ["0", "\\frac{\\sqrt{3}}{3}", "1", "\\sqrt{3}", "-\\sqrt{3}", "-1", "-\\frac{\\sqrt{3}}{3}"];
-INVERSE_TAN = ["0", "\\frac{\\pi}{6}", "\\frac{\\pi}{4}", "\\frac{\\pi}{3}", "-\\frac{\\pi}{3}", "-\\frac{\\pi}{4}", "-\\frac{\\pi}{6}"];
+const ARCSIN_INPUTS = ["0", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}", "1", "-\\frac{\\sqrt{3}}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{1}{2}", "-1"];
+const ARCSIN = ["0", "\\frac{\\pi}{6}", "\\frac{\\pi}{4}", "\\frac{\\pi}{3}", "\\frac{\\pi}{2}", "-\\frac{\\pi}{3}", "-\\frac{\\pi}{4}", "-\\frac{\\pi}{6}", "-\\frac{\\pi}{2}"];
+const ARCCOS_INPUTS = ["1", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}", "0", "-\\frac{\\sqrt{3}}{2}", "-\\frac{\\sqrt{2}}{2}", "-\\frac{1}{2}", "-1"];
+const ARCCOS = ["0", "\\frac{\\pi}{3}", "\\frac{\\pi}{4}", "\\frac{\\pi}{6}", "\\frac{\\pi}{2}", "\\frac{5\\pi}{6}", "\\frac{3\\pi}{4}", "\\frac{2\\pi}{3}", "\\pi"];
+const ARCTAN_INPUTS = ["0", "\\frac{\\sqrt{3}}{3}", "1", "\\sqrt{3}", "-\\sqrt{3}", "-1", "-\\frac{\\sqrt{3}}{3}"];
+const ARCTAN = ["0", "\\frac{\\pi}{6}", "\\frac{\\pi}{4}", "\\frac{\\pi}{3}", "-\\frac{\\pi}{3}", "-\\frac{\\pi}{4}", "-\\frac{\\pi}{6}"];
 
-let answer_idx = 0;
-let is_handling_input = false;
-let interval = null;
-let streak = 0;
+// [inputs, answers, prefix, suffix]
+const PROBLEM_TYPES = [
+    [DEGREES, RADIANS, "", ""],
+    [RADIANS, DEGREES, "", ""],
+    [DEGREES, SIN, "\\sin{(", ")}"],
+    [RADIANS, SIN, "\\sin{(", ")}"],
+    [DEGREES, COS, "\\cos{(", ")}"],
+    [RADIANS, COS, "\\cos{(", ")}"],
+    [DEGREES, TAN, "\\tan{(", ")}"],
+    [RADIANS, TAN, "\\tan{(", ")}"],
+    [ARCSIN_INPUTS, ARCSIN, "\\sin^{-1}{(", ")}"],
+    [ARCCOS_INPUTS, ARCCOS, "\\cos^{-1}{(", ")}"],
+    [ARCTAN_INPUTS, ARCTAN, "\\tan^{-1}{(", ")}"],
+];
 
-TIME = 2000;
-
-document.addEventListener('keydown', event => {
-    if (event.code === 'Digit1') { choice(0); }
-    if (event.code === 'Digit2') { choice(1); }
-    if (event.code === 'Digit3') { choice(2); }
-    if (event.code === 'Digit4') { choice(3); }
-});
-
-window.onload = () => {
-    document.getElementById("config-timer").addEventListener('input', event => {
-        let elem = document.getElementById("config-timer");
-        let p = document.getElementById("config-timer-text");
-        p.innerText = elem.value + " secs";
+// Every distinct question, so each one is picked equally often.
+const PROBLEMS = new Map();
+for (const [inputs, answers, prefix, suffix] of PROBLEM_TYPES) {
+    inputs.forEach((input, i) => {
+        PROBLEMS.set(prefix + input + suffix, { correct: answers[i], choices: [...new Set(answers)] });
     });
-    let elems = document.getElementsByClassName("ans-button");
-    elems[0].addEventListener('pointerdown', () => choice(0));
-    elems[1].addEventListener('pointerdown', () => choice(1));
-    elems[2].addEventListener('pointerdown', () => choice(2));
-    elems[3].addEventListener('pointerdown', () => choice(3));
-    generate();
 }
+const PROMPTS = [...PROBLEMS.keys()];
 
-const start_timer = () => {
-    let bar = document.getElementById("timer");
-    bar.value = "100";
-    let rem = 100.0;
-    let timer = () => {
-        if (rem <= 0) {
-            clearInterval(interval);
-            choice(null);
+const problemEl = document.getElementById("problem");
+const streakEl = document.getElementById("streak");
+const timerBar = document.getElementById("timer");
+const timerSlider = document.getElementById("config-timer");
+const timerText = document.getElementById("config-timer-text");
+const buttons = [...document.getElementsByClassName("ans-button")];
+
+let correctIndex = 0;
+let streak = 0;
+let busy = false;
+let timerId = null;
+
+const randomInt = (n) => Math.floor(Math.random() * n);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const showProblem = () => {
+    const prompt = PROMPTS[randomInt(PROMPTS.length)];
+    const { correct, choices } = PROBLEMS.get(prompt);
+
+    // Three different wrong answers, none equal to the correct one.
+    const wrong = choices.filter((a) => a !== correct);
+    for (let k = wrong.length - 1; k > 0; k--) {
+        const j = randomInt(k + 1);
+        [wrong[k], wrong[j]] = [wrong[j], wrong[k]];
+    }
+
+    const elements = [problemEl, ...buttons];
+    MathJax.typesetClear(elements);
+    problemEl.textContent = "\\[" + prompt + "\\]";
+    correctIndex = randomInt(4);
+    buttons.forEach((button, slot) => {
+        const value = slot === correctIndex ? correct : wrong.pop();
+        button.textContent = "\\[" + value + "\\]";
+    });
+    MathJax.typeset(elements);
+};
+
+const startTimer = () => {
+    const duration = timerSlider.value * 1000;
+    const start = performance.now();
+    timerBar.value = 100;
+    timerId = setInterval(() => {
+        const left = 100 * (1 - (performance.now() - start) / duration);
+        if (left <= 0) {
+            timerBar.value = 0;
+            choose(null);
         } else {
-            rem -= 100 / (TIME / 10);
-            bar.value = rem;
+            timerBar.value = left;
         }
-    }
-    interval = setInterval(timer, 10);
-}
+    }, 10);
+};
 
-const generate_prob = (prob, ans, prefix, postfix) => {
-    let problem = document.getElementById("problem");
-    let len = Math.min(prob.length, ans.length);
+const nextProblem = () => {
+    showProblem();
+    streakEl.innerText = "Streak: " + streak;
+    startTimer();
+};
 
-    // Pick the correct answer index
-    let i = Math.floor(Math.random() * len);
-    problem.textContent = "\\[" + prefix + prob[i] + postfix + "\\]";
+const flash = async (classesByIndex, ms) => {
+    classesByIndex.forEach((cls, i) => cls && buttons[i].classList.add(cls));
+    await sleep(ms);
+    classesByIndex.forEach((cls, i) => cls && buttons[i].classList.remove(cls));
+};
 
-    let ans_idx = Math.floor(Math.random() * 4);
-    answer_idx = ans_idx;
+// n is the chosen button, or null when time runs out.
+const choose = async (n) => {
+    if (busy) return;
+    busy = true;
+    clearInterval(timerId);
 
-    var buttons = document.getElementsByClassName("ans-button");
-    buttons[ans_idx].textContent = "\\[" + ans[i] + "\\]";
-
-    // BUG FIX 4: track used answer *values* (not indices), and pick a fresh
-    // random index for each distractor — previously reused `i` which meant
-    // distractors could duplicate the correct answer or each other.
-    let used = [ans[i]];
-
-    for (let slot = 0; slot < 4; slot++) {
-        if (slot === ans_idx) continue;
-        let j;
-        let candidate;
-        let attempts = 0;
-        do {
-            j = Math.floor(Math.random() * len);
-            candidate = ans[j];
-            attempts++;
-        } while (used.indexOf(candidate) !== -1 && attempts < 100);
-        used.push(candidate);
-        buttons[slot].textContent = "\\[" + candidate + "\\]";
-    }
-
-    MathJax.typeset();
-}
-
-const generate = () => {
-    let tmp = Math.random() * 14;
-    if (tmp < 1) {
-        generate_prob(DEGREE, RADIAN, "", "");
-    } else if (tmp < 2) {
-        generate_prob(RADIAN, DEGREE, "", "");
-    } else if (tmp < 3) {
-        generate_prob(DEGREE, SIN, "\\sin{(", ")}");
-    } else if (tmp < 4) {
-        generate_prob(RADIAN, SIN, "\\sin{(", ")}");
-    } else if (tmp < 5) {
-        generate_prob(DEGREE, COS, "\\cos{(", ")}");
-    } else if (tmp < 6) {
-        generate_prob(RADIAN, COS, "\\cos{(", ")}");
-    } else if (tmp < 7) {
-        generate_prob(DEGREE, TAN, "\\tan{(", ")}");
-    } else if (tmp < 8) {
-        generate_prob(RADIAN, TAN, "\\tan{(", ")}");
-    } else if (tmp < 10) {
-        generate_prob(INVERSE_SIN_INPUT, INVERSE_SIN, "\\sin^{-1}{(", ")}");
-    } else if (tmp < 12) {
-        generate_prob(INVERSE_COS_INPUT, INVERSE_COS, "\\cos^{-1}{(", ")}");
-    } else if (tmp < 14) {
-        generate_prob(INVERSE_TAN_INPUT, INVERSE_TAN, "\\tan^{-1}{(", ")}");
-    }
-    document.getElementById("streak").innerText = "Streak: " + streak;
-    TIME = document.getElementById("config-timer").value * 1000;
-    start_timer();
-}
-
-const sleep = (time) => new Promise((resolve) => setTimeout(resolve, time));
-
-const choice = async (n) => {
-    if (is_handling_input) return;
-    is_handling_input = true;
-    clearInterval(interval);
-    let buttons = document.getElementsByClassName("ans-button");
-    if (n === null) {
-        streak = 0;
-        buttons[answer_idx].classList.add("correct");
-        for (var i = 0; i < 4; i++) {
-            if (i == answer_idx) continue;
-            buttons[i].classList.add("wrong");
-        }
-        await sleep(500);
-        buttons[answer_idx].classList.remove("correct");
-        for (var i = 0; i < 4; i++) {
-            if (i == answer_idx) continue;
-            buttons[i].classList.remove("wrong");
-        }
-    } else if (n === answer_idx) {
+    if (n === correctIndex) {
         streak++;
-        buttons[n].classList.add("correct");
-        await sleep(100);
-        buttons[n].classList.remove("correct");
+        await flash(buttons.map((_, i) => (i === n ? "correct" : null)), 100);
     } else {
         streak = 0;
-        buttons[n].classList.add("wrong");
-        buttons[answer_idx].classList.add("correct");
-        await sleep(500);
-        buttons[n].classList.remove("wrong");
-        buttons[answer_idx].classList.remove("correct");
+        const classes = buttons.map((_, i) => {
+            if (i === correctIndex) return "correct";
+            if (n === null || i === n) return "wrong";
+            return null;
+        });
+        await flash(classes, 500);
     }
-    generate();
-    is_handling_input = false;
-}
+
+    nextProblem();
+    busy = false;
+};
+
+document.addEventListener("keydown", (event) => {
+    const keys = ["Digit1", "Digit2", "Digit3", "Digit4"];
+    const n = keys.indexOf(event.code);
+    if (n !== -1) choose(n);
+});
+
+buttons.forEach((button, i) => {
+    button.addEventListener("pointerdown", () => choose(i));
+});
+
+const updateTimerText = () => {
+    const secs = timerSlider.value;
+    timerText.innerText = secs + (Number(secs) === 1 ? " sec" : " secs");
+};
+timerSlider.addEventListener("input", updateTimerText);
+updateTimerText();
+
+// Wait for MathJax to load before the first problem.
+window.addEventListener("load", nextProblem);

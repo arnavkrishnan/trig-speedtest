@@ -1,80 +1,88 @@
-.MathJax {
-    font-size: clamp(2.2em, 6vw, 5em) !important;
-}
-
-html, body {
-    height: 100%;
+/* One-screen layout: the problem takes whatever height is left over. */
+html,
+body {
     margin: 0;
 }
 
 body {
-    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+}
+
+body > p,
+body > h3 {
+    margin: 0.5em 5px;
+}
+
+.MathJax {
+    font-size: clamp(2.2em, min(6vw, 11vh), 5em) !important;
 }
 
 #problem {
-    padding-top: clamp(16px, 6vh, 20vh);
-    height: auto;
+    flex: 1;
+    min-height: 0;
     display: flex;
     justify-content: center;
     align-items: center;
+    margin: 0;
     text-align: center;
 }
 
 #streak {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    padding-top: 10vh;
     font-size: 30px;
     text-align: center;
 }
 
 #timer {
+    flex-shrink: 0;
     width: 100%;
+    border: none;
+    background: none;
 }
 
-div {
-    height: auto;
+#timer::-moz-progress-bar {
+    background: paleturquoise;
+}
+
+#timer::-webkit-progress-value {
+    background: paleturquoise;
+}
+
+#timer::-webkit-progress-bar {
+    background: none;
+}
+
+#answers {
     display: flex;
     justify-content: space-around;
 }
 
-progress {
-    border: none;
-    background: none;
-}
-
-progress::-moz-progress-bar {
-    background: paleturquoise;
-}
-
-progress::-webkit-progress-value {
-    background: paleturquoise;
-}
-progress::-webkit-progress-bar {
-    background: none;
-}
-
-button {
-    border: none;
-    background: none;
-    box-shadow: 0 0 5px gray;
-    border-radius: 10px;
+.ans-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     margin: 5px;
     padding: 10px;
     box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     overflow: hidden;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    box-shadow: 0 0 5px gray;
 }
 
-button mjx-container {
+.ans-button mjx-container {
     margin: 0 auto !important;
     max-width: 100%;
 }
 
 #config-timer {
-    width:100%;
+    width: 100%;
+    margin: 0;
 }
 
 .correct {
